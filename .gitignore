@@ -1,3 +1,6 @@
 /target
 **/*.xlsx
 !src/colsof/tests/fixtures/*.xlsx
+# Real photobook pages used by spreadfind's tests: copyrighted, so they
+# stay on your machine (the tests that need them skip when they're missing).
+src/spreadfind/tests/fixtures/

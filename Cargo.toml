@@ -9,6 +9,7 @@ members = [
     "src/imgcombine",
     "src/mapit",
     "src/pathsize",
+    "src/spreadfind",
     "src/testutil",
     "src/textsplit",
     "src/urandom",
@@ -22,5 +23,6 @@ version = "0.1.0"
 [workspace.dependencies]
 clap = { version = "4", features = ["derive"] }
 common = { path = "src/common" }
+imgcombine = { path = "src/imgcombine" }
 tempfile = "3"
 testutil = { path = "src/testutil" }

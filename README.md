@@ -242,3 +242,45 @@ whichever side has no flag). Example:
 `imgcombine -l a.png -r b.png --scale-down -o both.png`. Quote colours that
 start with `#` (bash treats an unquoted `#` as a comment), or leave the `#`
 off: `--fill FFFFFF`.
+
+## `spreadfind`
+Finds page images that are two halves of one picture (a two-page spread in a
+photobook, comic or magazine) and prints an `imgcombine` command to join each
+pair. A pair counts as a spread when lines and shapes crossing the seam line up
+on both sides, so pages from the same shoot with similar colours aren't
+mistaken for one picture. Seams too plain to check that way (flat sky, a blank
+wall), or whose edges line up only loosely, are listed as possible matches,
+commented out, when the colours carry on smoothly across the seam. It aims to
+catch most spreads rather than be perfect, so review the list before joining.
+
+By default only neighbouring pages (in natural name order, so `page2` comes
+before `page10`) are compared, and the reading direction is worked out from the
+spreads found: in right-to-left books, such as Japanese photobooks and manga,
+the later page goes on the left. Pages much wider than the rest are skipped as
+already joined, so it's safe to run again.
+```
+usage: spreadfind [OPTIONS] [DIR]
+
+Finds page images that are two halves of one picture, and prints imgcombine commands to join them
+
+Arguments:
+  [DIR]  Folder of page images [default: .]
+
+Options:
+  -a, --all-pairs              Compare every pair of pages, not just neighbours in name order
+  -d, --direction <DIRECTION>  Which page of a spread goes on the left: ltr puts the earlier page (in name order) on the left, rtl the later one (as in Japanese books and manga), auto works it out from the spreads found [default: auto] [possible values: auto, ltr, rtl]
+  -t, --threshold <THRESHOLD>  How well the edges must line up (0-1) to count as a spread [default: 0.4]
+      --apply                  Join the spreads (not possible matches) instead of printing commands
+      --scores                 Print the scores for every pair compared, tab-separated, instead of commands
+  -h, --help                   Print help
+```
+Example output, with a summary on stderr:
+```
+$ spreadfind book/
+imgcombine book/page0012.png book/page0011.png  # spread: edges line up 0.87
+imgcombine book/page0018.png book/page0017.png  # spread: edges line up 0.94
+# imgcombine book/page0030.png book/page0029.png  # possible: seam too plain to check, but colours carry on (ratio 0.8)
+spreadfind: 2 spreads, 1 possible, among 40 pages; reading right to left (votes: 0 left to right, 2 right to left)
+```
+Pipe it to `sh` to join the spreads (possible matches stay commented out), or
+use `--apply`. Use `--scores` to see why a pair was or wasn't matched.

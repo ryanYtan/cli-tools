@@ -36,7 +36,11 @@ fn default_prints_one_valid_v4_guid() {
     let out = TOOL.stdout(&[]);
     let lines: Vec<&str> = out.lines().collect();
     assert_eq!(lines.len(), 1);
-    assert!(is_valid_v4_guid(lines[0], false), "not a v4 guid: {}", lines[0]);
+    assert!(
+        is_valid_v4_guid(lines[0], false),
+        "not a v4 guid: {}",
+        lines[0]
+    );
 }
 
 #[test]
@@ -59,10 +63,7 @@ fn empty_prints_the_nil_guid() {
 fn from_integer_encodes_the_value_into_the_guid() {
     // 0xDEADBEEF
     let out = TOOL.stdout(&["-i", "3735928559"]);
-    assert_eq!(
-        out.trim(),
-        "00000000-0000-0000-0000-0000deadbeef"
-    );
+    assert_eq!(out.trim(), "00000000-0000-0000-0000-0000deadbeef");
 }
 
 #[test]

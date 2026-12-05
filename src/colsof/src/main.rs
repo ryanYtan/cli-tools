@@ -2,7 +2,7 @@ use std::collections::BTreeSet;
 use std::io::{self, Write};
 use std::process::ExitCode;
 
-use calamine::{open_workbook_auto, Data, DataType, Reader};
+use calamine::{Data, DataType, Reader, open_workbook_auto};
 use clap::Parser;
 
 /// Prints the columns of an Excel sheet
@@ -131,8 +131,8 @@ fn run() -> common::Result {
 
     let requested_columns: BTreeSet<u32> = args.columns.iter().copied().collect();
 
-    let mut workbook = open_workbook_auto(&args.file)
-        .map_err(|e| format!("failed to open {}: {e}", args.file))?;
+    let mut workbook =
+        open_workbook_auto(&args.file).map_err(|e| format!("failed to open {}: {e}", args.file))?;
 
     let range = if is_number(&args.sheet_name) {
         let no_sheet = || format!("no sheet at index {}", args.sheet_name);

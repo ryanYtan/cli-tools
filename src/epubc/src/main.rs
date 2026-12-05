@@ -401,7 +401,9 @@ fn run() -> common::Result {
 
     let entries = read_entries(&args.input)?;
     if entries.iter().all(|e| e.kind == Kind::Fixed) {
-        eprintln!("warning: no JPEG or PNG images found to compress; output will be about the same size");
+        eprintln!(
+            "warning: no JPEG or PNG images found to compress; output will be about the same size"
+        );
     }
     let ratio = image_ratio(&entries, current_size, target_bytes);
     write_epub(&entries, ratio, &output_path)?;
@@ -458,7 +460,10 @@ mod tests {
 
     #[test]
     fn parses_fractional_sizes() {
-        assert_eq!(parse_target_size("1.5MB", 0).unwrap(), (1.5 * (1u64 << 20) as f64) as u64);
+        assert_eq!(
+            parse_target_size("1.5MB", 0).unwrap(),
+            (1.5 * (1u64 << 20) as f64) as u64
+        );
     }
 
     #[test]
@@ -496,7 +501,10 @@ mod tests {
 
     #[test]
     fn jpeg_and_png_bytes_are_recognised_by_content() {
-        assert_eq!(kind_of(&encode_jpeg(&photo(64, 64), 80).unwrap()), Kind::Jpeg);
+        assert_eq!(
+            kind_of(&encode_jpeg(&photo(64, 64), 80).unwrap()),
+            Kind::Jpeg
+        );
         assert_eq!(kind_of(&encode_png(&photo(64, 64)).unwrap()), Kind::Png);
     }
 

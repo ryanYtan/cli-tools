@@ -14,19 +14,11 @@ fn write_mapping(contents: &str) -> tempfile::NamedTempFile {
 fn maps_known_keys_and_uses_default_for_unknown() {
     let mapping = write_mapping("a:1\nb:2\n");
     let out = TOOL.run_with_stdin(
-        &[
-            "-i",
-            mapping.path().to_str().unwrap(),
-            "-e",
-            "MISSING",
-        ],
+        &["-i", mapping.path().to_str().unwrap(), "-e", "MISSING"],
         "a\nb\nc\n",
     );
     assert!(out.status.success());
-    assert_eq!(
-        String::from_utf8(out.stdout).unwrap(),
-        "1\n2\nMISSING\n"
-    );
+    assert_eq!(String::from_utf8(out.stdout).unwrap(), "1\n2\nMISSING\n");
 }
 
 #[test]

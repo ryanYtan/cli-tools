@@ -1,11 +1,11 @@
 use std::io::Write;
 use std::path::Path;
 
-use image::codecs::jpeg::JpegEncoder;
 use image::ImageFormat;
+use image::codecs::jpeg::JpegEncoder;
+use testutil::Tool;
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipWriter};
-use testutil::Tool;
 
 mod support;
 
@@ -46,7 +46,8 @@ fn build_epub(path: &Path, n_photos: usize) {
     z.start_file("OEBPS/chapter0.xhtml", deflated).unwrap();
     z.write_all(b"<html><body><h1>Chapter</h1><p>hello world</p></body></html>")
         .unwrap();
-    manifest.push_str(r#"<item id="ch0" href="chapter0.xhtml" media-type="application/xhtml+xml"/>"#);
+    manifest
+        .push_str(r#"<item id="ch0" href="chapter0.xhtml" media-type="application/xhtml+xml"/>"#);
 
     let opf = format!(
         r#"<?xml version="1.0"?><package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="BookId">
@@ -199,7 +200,13 @@ fn no_temporary_file_is_left_behind() {
     let result = TOOL.run(&[input.to_str().unwrap(), "-t", "30%", "--in-place"]);
     assert!(result.status.success(), "{result:?}");
     // A write that can't complete must not leave anything behind either.
-    let result = TOOL.run(&[input.to_str().unwrap(), "-t", "30%", "-o", "/no/such/dir/out.epub"]);
+    let result = TOOL.run(&[
+        input.to_str().unwrap(),
+        "-t",
+        "30%",
+        "-o",
+        "/no/such/dir/out.epub",
+    ]);
     assert!(!result.status.success());
 
     let names: Vec<_> = std::fs::read_dir(dir.path())

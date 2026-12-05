@@ -88,6 +88,9 @@ mod tests {
 
     #[test]
     fn supports_multi_character_delimiters() {
-        assert_eq!(split_line("a::b::c", "::", false, true), vec!["a", "b", "c"]);
+        assert_eq!(
+            split_line("a::b::c", "::", false, true),
+            vec!["a", "b", "c"]
+        );
     }
 }

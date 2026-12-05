@@ -37,7 +37,10 @@ fn parse_fmt(s: &str) -> Result<Vec<Token>, String> {
                     tokens.push(Token::Literal(std::mem::take(&mut literal)));
                 }
                 let start = i + 1;
-                let digits = chars[start..].iter().take_while(|c| c.is_ascii_digit()).count();
+                let digits = chars[start..]
+                    .iter()
+                    .take_while(|c| c.is_ascii_digit())
+                    .count();
                 let end = start + digits;
                 if chars.get(end) != Some(&'}') {
                     return Err(format!("Expected '}}' in {s} at position {end}"));
@@ -124,10 +127,7 @@ mod tests {
 
     #[test]
     fn substitutes_positional_arguments() {
-        assert_eq!(
-            render("{1}-{0}", &["a", "b"]),
-            Ok("b-a".to_string())
-        );
+        assert_eq!(render("{1}-{0}", &["a", "b"]), Ok("b-a".to_string()));
     }
 
     #[test]
@@ -143,10 +143,7 @@ mod tests {
 
     #[test]
     fn mixes_literal_and_positional_text() {
-        assert_eq!(
-            render("val={0}!", &["x"]),
-            Ok("val=x!".to_string())
-        );
+        assert_eq!(render("val={0}!", &["x"]), Ok("val=x!".to_string()));
     }
 
     #[test]

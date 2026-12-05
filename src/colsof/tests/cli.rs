@@ -22,10 +22,7 @@ fn reads_columns_by_index() {
         "-d",
         ",",
     ]);
-    assert_eq!(
-        out,
-        "Alice,30,NYC\nBob,<EMPTY>,LA\nCarol,25,<EMPTY>\n"
-    );
+    assert_eq!(out, "Alice,30,NYC\nBob,<EMPTY>,LA\nCarol,25,<EMPTY>\n");
 }
 
 #[test]
@@ -42,25 +39,13 @@ fn reads_columns_by_letter() {
         "-d",
         ",",
     ]);
-    assert_eq!(
-        out,
-        "Alice,30,NYC\nBob,<EMPTY>,LA\nCarol,25,<EMPTY>\n"
-    );
+    assert_eq!(out, "Alice,30,NYC\nBob,<EMPTY>,LA\nCarol,25,<EMPTY>\n");
 }
 
 #[test]
 fn sheet_can_be_selected_by_numeric_index() {
     let path = fixture();
-    let out = TOOL.stdout(&[
-        path.to_str().unwrap(),
-        "-i",
-        "1",
-        "-c",
-        "1",
-        "2",
-        "-d",
-        ",",
-    ]);
+    let out = TOOL.stdout(&[path.to_str().unwrap(), "-i", "1", "-c", "1", "2", "-d", ","]);
     assert_eq!(out, "1,2\n3,4\n");
 }
 

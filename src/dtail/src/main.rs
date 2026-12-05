@@ -65,8 +65,8 @@ fn main() -> ExitCode {
 fn run() -> common::Result {
     let args = Args::parse();
 
-    let filter = Filter::new(&args.patterns, &args.exclude)
-        .map_err(|e| format!("invalid pattern: {e}"))?;
+    let filter =
+        Filter::new(&args.patterns, &args.exclude).map_err(|e| format!("invalid pattern: {e}"))?;
     let color = io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none();
     let printer =
         Printer::new(color, args.grep.as_deref()).map_err(|e| format!("invalid --grep: {e}"))?;

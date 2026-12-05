@@ -4,8 +4,7 @@ use std::process::ExitCode;
 use clap::Parser;
 use clap::builder::NonEmptyStringValueParser;
 
-const DEFAULT_CHARSET: &str =
-    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+const DEFAULT_CHARSET: &str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 /// Generate random data
 #[derive(Parser)]
@@ -43,8 +42,9 @@ fn random_string(charset: &[char], size: usize) -> Result<String, String> {
     let mut buf = [0u8; 256];
     while picked < size {
         random_bytes(&mut buf)?;
-        for chunk in buf.chunks_exact(4) {
-            let v = u64::from(u32::from_le_bytes(chunk.try_into().unwrap()));
+        // 256 is a multiple of 4, so there's no remainder to drop.
+        for chunk in buf.as_chunks::<4>().0 {
+            let v = u64::from(u32::from_le_bytes(*chunk));
             if v >= limit {
                 continue;
             }
@@ -100,7 +100,9 @@ mod tests {
     #[test]
     fn random_string_reaches_every_character_of_a_large_charset() {
         // 300 characters: more than a single random byte could index.
-        let charset: Vec<char> = (0..300).map(|i| char::from_u32(0x4e00 + i).unwrap()).collect();
+        let charset: Vec<char> = (0..300)
+            .map(|i| char::from_u32(0x4e00 + i).unwrap())
+            .collect();
         let s = random_string(&charset, 30_000).unwrap();
         assert!(charset.iter().all(|c| s.contains(*c)));
     }

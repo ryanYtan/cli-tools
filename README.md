@@ -206,3 +206,39 @@ Options:
   -h, --help                 Print help
 ```
 Example: `dtail order iam`, `dtail -x elastic -s 5m`, or `dtail -g 'error|exception'`.
+
+## `imgcombine`
+Combines two images side by side. When their heights differ, the shorter one
+is aligned (`--align`, centred by default) and the space above/below it is
+filled with `--fill`, or one image is resized (aspect ratio kept) so both
+heights match: `--scale-down` shrinks the taller one, `--scale-up` grows the
+shorter one. The output format comes from the extension (`.png`, `.jpg`,
+`.webp`, `.gif`, `.bmp`). Empty space is transparent by default, except in
+JPEGs, which can't store transparency and get white.
+```
+usage: imgcombine [OPTIONS] [LEFT] [RIGHT]
+
+Combines two images side by side
+
+Arguments:
+  [LEFT]   Image to place on the left (or use -l)
+  [RIGHT]  Image to place on the right (or use -r)
+
+Options:
+  -l, --left <LEFT>        Image to place on the left
+  -r, --right <RIGHT>      Image to place on the right
+  -o, --output <OUTPUT>    Output file; the format comes from its extension (default: <left>_<right>.<left's extension> next to the left image)
+  -f, --fill <FILL>        Colour for empty space: #RGB, #RRGGBB, #RRGGBBAA, or a name like white, black, transparent [default: transparent, or white for formats without transparency like JPEG]
+  -s, --scale-down         Scale the taller image down to the shorter image's height
+  -u, --scale-up           Scale the shorter image up to the taller image's height
+  -a, --align <ALIGN>      Where to place the shorter image vertically [default: center] [possible values: top, center, bottom]
+  -g, --gap <GAP>          Pixels of fill between the two images [default: 0]
+  -q, --quality <QUALITY>  JPEG quality, 1-100 [default: 90]
+  -h, --help               Print help
+```
+Images can be given as arguments or with `-l`/`-r`, or mixed (arguments fill
+whichever side has no flag). Example:
+`imgcombine left.jpg right.jpg --fill '#FFFFFF'`, or
+`imgcombine -l a.png -r b.png --scale-down -o both.png`. Quote colours that
+start with `#` (bash treats an unquoted `#` as a comment), or leave the `#`
+off: `--fill FFFFFF`.

@@ -1,0 +1,13 @@
+[package]
+name = "imgcombine"
+edition.workspace = true
+version.workspace = true
+
+[dependencies]
+clap.workspace = true
+common.workspace = true
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+testutil.workspace = true

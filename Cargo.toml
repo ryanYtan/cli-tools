@@ -6,6 +6,7 @@ members = [
     "src/dtail",
     "src/epubc",
     "src/guid",
+    "src/imgcombine",
     "src/mapit",
     "src/pathsize",
     "src/testutil",
